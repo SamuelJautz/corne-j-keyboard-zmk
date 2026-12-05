@@ -10,7 +10,6 @@
 #include <dt-bindings/zmk/rgb.h>
 #include "keys_de.h"
 
-
 &mmv_input_listener { input-processors = <&zip_xy_scaler 2 1>; };
 
 &msc_input_listener { input-processors = <&zip_scroll_scaler 2 1>; };
@@ -54,13 +53,6 @@
 
             #binding-cells = <0>;
             mods = <(MOD_LSFT)>;
-        };
-
-        td_shift: tap_dance_shift {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <250>;
-            bindings = <&kp LSHFT>, <&caps_word>;
         };
     };
 
@@ -209,10 +201,10 @@
         default_layer {
             display-name = "QWERTY";
             bindings = <
-&kp TAB         &kp Q     &kp W  &kp E     &kp R  &kp T                             &kp UP                &kp DE_Z     &kp U            &kp I         &kp O       &kp P             &kp DE_HASH
-&td_shift       &kp A     &kp S  &kp D     &kp F  &kp G                   &kp LEFT  &kp ENTER  &kp RIGHT  &kp H        &kp J            &kp K         &kp L       &kp LEFT_CONTROL  &kp DE_DOUBLE_QUOTES
-&kp ESCAPE      &kp DE_Y  &kp X  &kp C     &kp V  &kp B      &kp SPACE              &kp DOWN              &kp N        &kp M            &kp DE_COMMA  &kp DE_DOT  &slash_qmark      &plusminus
-                                 &kp LGUI  &mo 2  &kp SPACE                                               &lt 3 ENTER  &lt 1 BACKSPACE  &kp LEFT_ALT
+&kp TAB     &kp Q     &kp W  &kp E     &kp R  &kp T                             &kp UP                &kp DE_Z     &kp U            &kp I         &kp O       &kp P             &kp DE_HASH
+&td_shift   &kp A     &kp S  &kp D     &kp F  &kp G                   &kp LEFT  &kp ENTER  &kp RIGHT  &kp H        &kp J            &kp K         &kp L       &kp LEFT_CONTROL  &kp DE_DOUBLE_QUOTES
+&kp ESCAPE  &kp DE_Y  &kp X  &kp C     &kp V  &kp B      &kp SPACE              &kp DOWN              &kp N        &kp M            &kp DE_COMMA  &kp DE_DOT  &slash_qmark      &plusminus
+                             &kp LGUI  &mo 2  &kp SPACE                                               &lt 3 ENTER  &lt 1 BACKSPACE  &kp LEFT_ALT
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
@@ -234,7 +226,7 @@
             display-name = "SYMBOL";
             bindings = <
 &trans  &kp EXCL  &mkp MB1        &mmv MOVE_UP    &mkp MB2         &kp PRCNT                            &mmv MOVE_UP                     &kp CARET  &kp AMPS       &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
-&trans  &none     &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &none                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp MINUS  &kp EQUAL      &kp LBKT   &kp RBKT  &trans    &kp GRAVE
+&trans  &none     &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &none                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp MINUS  &kp EQUAL      &kp LBKT   &kp RBKT  &trans    &kp DE_SINGLE_QUOTE
 &trans  &none     &mkp MB4        &msc SCRL_DOWN  &mkp MB5         &none      &trans                    &mmv MOVE_DOWN                   &kp UNDER  &kp PLUS       &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
                                   &trans          &trans           &kp SPACE                                                             &kp RET    &kp BACKSPACE  &trans
             >;
